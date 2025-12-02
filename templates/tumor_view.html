@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Tumor Region Visualization</title>
+    <style>
+        body { font-family: 'Segoe UI'; background: #fffaf0; text-align: center; }
+        h1 { color: #333; margin-top: 40px; }
+        img { border-radius: 10px; margin: 20px; width: 350px; height: auto; }
+        a { display: inline-block; margin-top: 30px; text-decoration: none;
+            color: white; background-color: #007bff; padding: 12px 20px;
+            border-radius: 6px; }
+        a:hover { background-color: #0056b3; }
+    </style>
+</head>
+<body>
+    <h1>🧩 Tumor Region Visualization</h1>
+    <h3>Original MRI Image</h3>
+    <img src="{{ url_for('static', filename='uploads/' + original_image) }}" alt="Original Image">
+    <h3>Segmented Tumor Region</h3>
+    <img src="{{ url_for('static', filename='results/' + processed_image) }}" alt="Processed Image">
+    <a href="/">🔙 Back</a>
+</body>
+</html>

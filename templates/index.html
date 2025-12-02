@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Brain Tumor Detection</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    body {
+      background: linear-gradient(135deg, #eef2ff, #f8fafc);
+      font-family: 'Poppins', sans-serif;
+    }
+    .upload-box {
+      background: white;
+      border-radius: 20px;
+      box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1);
+      padding: 40px;
+      width: 450px;
+      margin: auto;
+      transition: 0.3s;
+    }
+    .upload-box:hover {
+      transform: scale(1.02);
+    }
+    button {
+      transition: all 0.3s ease;
+    }
+    button:hover {
+      transform: scale(1.05);
+    }
+  </style>
+</head>
+<body class="flex flex-col justify-center items-center min-h-screen">
+
+  <div class="text-center mb-8">
+    <h1 class="text-3xl font-bold text-gray-800 flex justify-center items-center gap-2">
+      <img src="https://cdn-icons-png.flaticon.com/512/4149/4149641.png" class="w-10 h-10" alt="brain">
+      Brain Tumor Detection
+    </h1>
+    <p class="text-gray-500 mt-2 text-sm">Upload an MRI image to detect and visualize tumor regions</p>
+  </div>
+
+  <div class="upload-box">
+    <form id="uploadForm" enctype="multipart/form-data">
+      <label class="block text-gray-700 font-semibold mb-2 text-center">Choose MRI Image</label>
+      <input type="file" id="fileInput" name="file" accept="image/*"
+        class="block w-full text-sm text-gray-900 border border-gray-300 rounded-lg cursor-pointer bg-gray-50 focus:outline-none mb-5" required>
+
+      <div class="flex justify-center gap-5 mt-6">
+        <button type="button" onclick="submitForm('predict')"
+          class="bg-blue-600 text-white px-6 py-3 rounded-lg font-semibold shadow-md">Detect Tumor</button>
+
+        <button type="button" onclick="submitForm('segment')"
+          class="bg-green-600 text-white px-6 py-3 rounded-lg font-semibold shadow-md">View Tumor Region</button>
+      </div>
+    </form>
+  </div>
+
+  <script>
+    function submitForm(action) {
+      const form = document.getElementById('uploadForm');
+      form.action = '/' + action;
+      form.method = 'POST';
+      form.submit();
+    }
+  </script>
+</body>
+</html>

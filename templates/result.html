@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Detection Result</title>
+    <style>
+        body { font-family: 'Segoe UI'; background: #f0f8ff; text-align: center; }
+        h1 { color: #222; margin-top: 50px; }
+        img { margin-top: 30px; border-radius: 10px; width: 300px; height: auto; }
+        .result { font-size: 22px; font-weight: bold; margin-top: 25px; }
+        a { display: inline-block; margin-top: 30px; text-decoration: none;
+            color: white; background-color: #007bff; padding: 12px 20px;
+            border-radius: 6px; }
+        a:hover { background-color: #0056b3; }
+    </style>
+</head>
+<body>
+    <h1>Brain Tumor Detection Result</h1>
+    <img src="{{ url_for('static', filename='uploads/' + filename) }}" alt="Uploaded Image">
+    <div class="result" style="color: {{ color }};">{{ result }}</div>
+    <a href="/">🔙 Back</a>
+</body>
+</html>
